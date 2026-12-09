@@ -1,0 +1,6 @@
+.DS_Store
+bin/
+*.bak
+*.o
+speak.app/
+docs/internal.md
