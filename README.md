@@ -225,7 +225,14 @@ xcode-select -p          # optional: shows what is in use (/Library/Developer/Co
 ```
 
 The Command Line Tools' `swift` sees the same neural voices as Xcode's (checked on macOS 27.2: 19 of them
-with either). There is nothing to build:
+with either). There is nothing to build. With Homebrew, the repository is its own tap, and the formula is HEAD-only until there is a release:
+
+```sh
+brew tap AKikhaev/speak https://github.com/AKikhaev/speak
+brew install --HEAD AKikhaev/speak/speak
+```
+
+Or clone the repository and run the installer:
 
 ```sh
 git clone https://github.com/AKikhaev/speak speak && cd speak
@@ -239,15 +246,6 @@ git clone https://github.com/AKikhaev/speak speak && cd speak
   * `./install.sh --alias`: add (or update) a `speak` alias in `~/.zshrc` instead
   * `./install.sh --zshrc FILE`: with `--alias`, edit `FILE` instead of `~/.zshrc`
   * `./install.sh --uninstall` removes the Homebrew install and `~/.local/bin/speak`
-
-Or with Homebrew directly. The repository is its own tap, and the formula is HEAD-only until there is a release:
-
-```sh
-brew tap AKikhaev/speak https://github.com/AKikhaev/speak
-brew install --HEAD AKikhaev/speak/speak
-```
-
-* For zsh also add `setopt NO_BANG_HIST` to `~/.zshrc` (see Troubleshooting).
 
 It starts in about a second because Swift compiles the script on every run.
 

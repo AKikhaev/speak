@@ -156,4 +156,3 @@ else
 fi
 echo "alias set in $zshrc:  $line"
 echo "open a new terminal or run: source $zshrc"
-echo "tip (zsh): add 'setopt NO_BANG_HIST' to $zshrc so \"Done! What's next?\" works in double quotes"
