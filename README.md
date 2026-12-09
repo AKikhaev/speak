@@ -158,17 +158,18 @@ run a shell command. Two ways to set it up:
 **1. Ask your agent.** Paste this into your agent's rules (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`) or into the chat:
 
 ```text
-When you finish a task or need my input, run: swift /path/to/speak/speak.swift en "Job's done!"
+When you finish a task or need my input, run: speak en "Job's done!"
 (use a short phrase; AGENTS.md in the speak repository has the details)
 ```
 
 [AGENTS.md](AGENTS.md) explains to agents how to find `speak`, when to speak, and offers fun phrases
 ("Job's done!", "Ready to work!").
 
-**2. Hooks.** Hooks speak even when the agent forgets to. A hook runs whenever the agent finishes responding, including a short reply, so it speaks after every request and cannot tell a long task from a small one. Usually, using a hook is not required. See the [Usage](#usage) section. Hooks run in a non-interactive shell, so use the absolute command `swift /path/to/speak/speak.swift`
-(or `~/.local/bin/speak` after `./install.sh`). Output goes to `/dev/null`
-because some agents read a hook's stdout. These are examples written against each tool's hook documentation
-(December 2026); replace `/path/to/speak` with your clone.
+**2. Hooks.** Hooks speak even when the agent forgets to. A hook runs whenever the agent finishes responding, including a short reply, so it speaks after every request and cannot tell a long task from a small one. Usually, using a hook is not required. See the [Usage](#usage) section. After installation, hooks call `speak`.
+Hooks run in a non-interactive shell, so if `speak` is not on that shell's PATH, use the full path of the installed command:
+`/opt/homebrew/bin/speak` (Homebrew on Apple Silicon), `/usr/local/bin/speak` (Homebrew on Intel), or `~/.local/bin/speak`.
+Output goes to `/dev/null` because some agents read a hook's stdout. These are examples written against each tool's hook documentation
+(December 2026).
 
 *Claude Code*: `~/.claude/settings.json`. `Stop` fires when Claude finishes responding; the optional `Notification`
 hook with the `permission_prompt` matcher fires when it waits for your approval.
@@ -178,12 +179,12 @@ hook with the `permission_prompt` matcher fires when it waits for your approval.
   "hooks": {
     "Stop": [
       { "hooks": [ { "type": "command", "async": true,
-                     "command": "swift /path/to/speak/speak.swift en 'Job is done' >/dev/null 2>&1" } ] }
+                     "command": "speak en 'Job is done' >/dev/null 2>&1" } ] }
     ],
     "Notification": [
       { "matcher": "permission_prompt",
         "hooks": [ { "type": "command", "async": true,
-                     "command": "swift /path/to/speak/speak.swift en 'I need your approval' >/dev/null 2>&1" } ] }
+                     "command": "speak en 'I need your approval' >/dev/null 2>&1" } ] }
     ]
   }
 }
@@ -197,7 +198,7 @@ command is backgrounded so the hook returns at once.
   "version": 1,
   "hooks": {
     "stop": [
-      { "command": "(swift /path/to/speak/speak.swift en 'Job is done' >/dev/null 2>&1 &)" }
+      { "command": "(speak en 'Job is done' >/dev/null 2>&1 &)" }
     ]
   }
 }
@@ -207,7 +208,7 @@ command is backgrounded so the hook returns at once.
 completed turn and appends a JSON argument; `sh -c` keeps that JSON out of the spoken text.
 
 ```toml
-notify = ["sh", "-c", "swift /path/to/speak/speak.swift en 'Job is done' >/dev/null 2>&1", "speak-notify"]
+notify = ["sh", "-c", "speak en 'Job is done' >/dev/null 2>&1", "speak-notify"]
 ```
 
 Tips: pick the voice and its settings once in the window (`speak` with no arguments), then `en` uses it everywhere;

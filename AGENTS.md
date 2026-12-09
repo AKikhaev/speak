@@ -18,7 +18,9 @@ speak ru-RU "Работа сделана. Жду вашей команды."  # 
 
 If the user wants it to happen every time without relying on you, offer a hook (Claude Code `Stop`, Cursor
 `stop`, Codex `notify`); README.md, section "Make Claude Code, Cursor or Codex speak when done", has
-ready-made configs. Hooks run without the user's shell aliases, so they call `swift /path/to/speak/speak.swift`.
+ready-made configs. After installation, hooks call `speak`. If `speak` is not on the hook's PATH, use the full
+path of the installed command: `/opt/homebrew/bin/speak` (Homebrew on Apple Silicon), `/usr/local/bin/speak`
+(Homebrew on Intel), or `~/.local/bin/speak`.
 
 ### Make it fun: offer your user a few phrases
 
@@ -88,7 +90,7 @@ Rotating between a few favourites at random also works well.
 
 ## Better voices: ask the user to install one
 
-Check what the user has for their language: `swift /path/to/speak/speak.swift list ru` (or `en`, `de`, …).
+Check what the user has for their language: `speak list ru` (or `en`, `de`, …).
 Each line ends with the voice identifier. Good voices contain `gryphon-neural` or `gryphon`, or
 have `quality=2` / `quality=3` (Enhanced / Premium). If the language only has `compact`, `eloquence` or
 `speech.synthesis` voices, it will sound robotic.
@@ -106,13 +108,20 @@ can also tune it with ⚙). Never download voices or change system settings your
 
 ## Finding speak on this machine
 
-1. Check whether it is already installed: `command -v speak`, `alias speak`, or `grep -n "speak" ~/.zshrc`.
-   The alias looks like `alias speak='swift /path/to/speak/speak.swift'`.
-2. An alias is not visible from a non-interactive shell (most agent shells).
-   Call the script directly: `swift /path/to/speak/speak.swift ru-RU "..."`.
-3. If it isn't installed, suggest that the user installs it (don't do it without asking):
+1. Check whether it is already installed: `command -v speak`.
+   After installation, run `speak`. Homebrew puts it in its `bin` (`/opt/homebrew/bin/speak` on Apple Silicon,
+   `/usr/local/bin/speak` on Intel). Without Homebrew it is `~/.local/bin/speak`.
+2. If `speak` is not on PATH in a non-interactive shell (most agent shells), call the installed file by its full path.
+   An old alias `alias speak='swift /path/to/speak/speak.swift'` is not visible there either; then call the script
+   directly: `swift /path/to/speak/speak.swift ru-RU "..."`.
+3. If it isn't installed, suggest that the user installs it (don't do it without asking). See README, Install:
    ```sh
-   git clone <repo-url> speak && cd speak && ./install.sh
+   brew tap AKikhaev/speak https://github.com/AKikhaev/speak
+   brew install --HEAD AKikhaev/speak/speak
+   ```
+   or
+   ```sh
+   git clone https://github.com/AKikhaev/speak speak && cd speak && ./install.sh
    ```
 4. Before running or installing speak, check `command -v swift` (speak needs it). If it is missing, ask the user to run
    `xcode-select --install` (the free Apple Command Line Tools; full Xcode is not needed). Don't run it yourself
