@@ -1,7 +1,7 @@
 # speak - smart AI-oriented phrase speaker with free enhanced premium voices on macOS
 
-A tiny text-to-speech command line tool for macOS with a voice picker window.
-It uses Apple's `AVSpeechSynthesizer`, so it can use every voice installed on the Mac, **including the neural
+Agentic ready tiny text-to-speech command line tool for macOS with a voice picker window.
+It uses Apple's `AVSpeechSynthesizer`, so it can use EVERY voice installed on the Mac, **including the neural
 voices** (`com.apple.ttsbundle.gryphon-neural_Nora_en-US_premium`, `com.apple.ttsbundle.gryphon-neural_Sakura_ja-JP_premium`, ...)
 that the built-in `say` command cannot select.
 
@@ -165,9 +165,8 @@ When you finish a task or need my input, run: swift /path/to/speak/speak.swift e
 [AGENTS.md](AGENTS.md) explains to agents how to find `speak`, when to speak, and offers fun phrases
 ("Job's done!", "Ready to work!").
 
-**2. Hooks.** Hooks speak even when the agent forgets to. A hook runs whenever the agent finishes responding, including a short reply, so it speaks after every request and cannot tell a long task from a small one. Usually, using a hook is not required. See the [Usage](#usage) section. Hooks run in a non-interactive shell where the `speak`
-alias from your `~/.zshrc` does **not** exist, so use the absolute command `swift /path/to/speak/speak.swift`
-(or install a launcher with `./install.sh --bin` and use `~/.local/bin/speak`). Output goes to `/dev/null`
+**2. Hooks.** Hooks speak even when the agent forgets to. A hook runs whenever the agent finishes responding, including a short reply, so it speaks after every request and cannot tell a long task from a small one. Usually, using a hook is not required. See the [Usage](#usage) section. Hooks run in a non-interactive shell, so use the absolute command `swift /path/to/speak/speak.swift`
+(or `~/.local/bin/speak` after `./install.sh`). Output goes to `/dev/null`
 because some agents read a hook's stdout. These are examples written against each tool's hook documentation
 (December 2026); replace `/path/to/speak` with your clone.
 
@@ -229,15 +228,25 @@ The Command Line Tools' `swift` sees the same neural voices as Xcode's (checked 
 with either). There is nothing to build:
 
 ```sh
-git clone <this repo> speak && cd speak
-./install.sh    # adds/updates a `speak` alias in ~/.zshrc
+git clone https://github.com/AKikhaev/speak speak && cd speak
+./install.sh
 ```
 
-* **`install.sh`** is idempotent and installs the interpreter launcher (`swift /path/to/speak.swift`).
-  * default: an alias in `~/.zshrc` (an existing `alias speak=` line is replaced in place; otherwise a block
-    between `# >>> speak >>>` and `# <<< speak <<<` is appended)
-  * `./install.sh --bin [DIR]`: a small `speak` launcher script in `DIR` (default `~/.local/bin`) instead
-  * `./install.sh --zshrc FILE` edits another file; `./install.sh --uninstall` removes what it installed
+* **`install.sh`** is idempotent. If Homebrew is installed, it installs `speak` with Homebrew, into
+  Homebrew's `bin`. Otherwise it copies `speak.swift` to `~/.local/bin/speak`. The installed file starts with
+  `#!/usr/bin/swift`, so it runs through the swift interpreter and is not compiled. `~/.zshrc` is not edited.
+  * `./install.sh --bin [DIR]`: copy `speak` into `DIR` instead (default `~/.local/bin`), without Homebrew
+  * `./install.sh --alias`: add (or update) a `speak` alias in `~/.zshrc` instead
+  * `./install.sh --zshrc FILE`: with `--alias`, edit `FILE` instead of `~/.zshrc`
+  * `./install.sh --uninstall` removes the Homebrew install and `~/.local/bin/speak`
+
+Or with Homebrew directly. The repository is its own tap, and the formula is HEAD-only until there is a release:
+
+```sh
+brew tap AKikhaev/speak https://github.com/AKikhaev/speak
+brew install --HEAD AKikhaev/speak/speak
+```
+
 * For zsh also add `setopt NO_BANG_HIST` to `~/.zshrc` (see Troubleshooting).
 
 It starts in about a second because Swift compiles the script on every run.

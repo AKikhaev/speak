@@ -1,3 +1,4 @@
+#!/usr/bin/swift
 // speak — a tiny text-to-speech command line tool and voice picker for macOS.
 // https://opensource.org/licenses/MIT  (see LICENSE)
 //
